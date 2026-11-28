@@ -1,791 +1,775 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tierra Calma | Tu pausa encendida</title>
-    <!-- Tipografías elegantes de Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --color-bg: #f6f1eb;          /* Fondo crema/arena suave */
-            --color-card: #ffffff;        /* Blanco puro para tarjetas */
-            --color-primary: #463222;     /* Marrón chocolate profundo */
-            --color-secondary: #6e523b;   /* Marrón tabaco medio */
-            --color-accent: #cbb59f;      /* Marrón beige cálido para bordes */
-            --color-soft: #ede3d8;        /* Beige claro para fondos secundarios */
-            --color-whatsapp: #25D366;    /* Verde oficial WhatsApp */
-            --font-serif: 'Cormorant Garamond', Georgia, serif;
-            --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tierra Calma | Tu pausa encendida</title>
+  <!-- Tipografías elegantes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #f6f1eb;          /* Fondo crema/arena suave */
+      --color-card: #ffffff;        /* Blanco puro para tarjetas */
+      --color-primary: #463222;     /* Marrón chocolate profundo */
+      --color-secondary: #6e523b;   /* Marrón tabaco medio */
+      --color-accent: #cbb59f;      /* Marrón beige cálido para bordes */
+      --color-soft: #ede3d8;        /* Beige claro para fondos secundarios */
+      --color-whatsapp: #25D366;    /* Verde oficial WhatsApp */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            background-color: var(--color-bg);
-            color: var(--color-primary);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            text-align: center;
-        }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      text-align: center;
+    }
 
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 25px 16px 120px 16px;
-        }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 25px 16px 120px 16px;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 780px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-        /* ================= CABECERA Y LOGO CENTRADO ================= */
-        header {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px 10px 30px 10px;
-        }
+    /* ================= CABECERA Y LOGO CENTRADO ================= */
+    header {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px 30px 10px;
+    }
 
-        .logo-wrapper {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background-color: var(--color-card);
-            border: 2px solid var(--color-accent);
-            box-shadow: 0 8px 20px rgba(70, 50, 34, 0.08);
-            margin: 0 auto 18px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
+    .logo-wrapper {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: var(--color-card);
+      border: 2px solid var(--color-accent);
+      box-shadow: 0 8px 20px rgba(70, 50, 34, 0.08);
+      margin: 0 auto 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
 
-        .logo-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            display: block;
-            margin: 0 auto;
-        }
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      margin: 0 auto;
+    }
 
-        .logo-fallback {
-            font-family: var(--font-serif);
-            font-size: 1.1rem;
-            color: var(--color-secondary);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 10px;
-        }
+    .logo-fallback {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--color-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px;
+    }
 
-        header h1 {
-            font-family: var(--font-serif);
-            font-weight: 600;
-            letter-spacing: 6px;
-            color: var(--color-primary);
-            text-transform: uppercase;
-            font-size: 2.5rem;
-            line-height: 1.2;
-            margin-bottom: 6px;
-            text-align: center;
-        }
+    header h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-align: center;
+    }
 
-        .slogan {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
-            color: var(--color-secondary);
-            font-style: italic;
-            letter-spacing: 1.5px;
-            margin-bottom: 22px;
-            text-align: center;
-        }
+    .slogan {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--color-secondary);
+      font-style: italic;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
 
-        .intro-box {
-            width: 100%;
-            max-width: 620px;
-            background-color: var(--color-card);
-            border: 1px solid var(--color-accent);
-            padding: 18px 24px;
-            border-radius: 14px;
-            text-align: center;
-            margin: 0 auto 15px auto;
-            box-shadow: 0 4px 12px rgba(70, 50, 34, 0.04);
-            font-size: 0.92rem;
-            color: var(--color-secondary);
-        }
+    .intro-box {
+      width: 100%;
+      max-width: 620px;
+      background-color: var(--color-card);
+      border: 1px solid var(--color-accent);
+      padding: 18px 24px;
+      border-radius: 14px;
+      text-align: center;
+      margin: 0 auto 15px auto;
+      box-shadow: 0 4px 12px rgba(70, 50, 34, 0.04);
+      font-size: 0.92rem;
+      color: var(--color-secondary);
+    }
 
-        /* ================= TÍTULOS DE SECCIÓN ================= */
-        .section-title {
-            font-family: var(--font-serif);
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 3.5px;
-            font-size: 1.65rem;
-            font-weight: 600;
-            color: var(--color-primary);
-            margin: 35px auto 25px auto;
-            width: 100%;
-        }
+    /* ================= TÍTULOS DE SECCIÓN ================= */
+    .section-title {
+      font-family: var(--font-serif);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin: 35px auto 25px auto;
+      width: 100%;
+    }
 
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 2px;
-            background-color: var(--color-accent);
-            margin: 10px auto 0 auto;
-        }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 2px;
+      background-color: var(--color-accent);
+      margin: 10px auto 0 auto;
+    }
 
-        /* ================= GRILLA CENTRADA DE PRODUCTOS ================= */
-        .products-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            justify-items: center;
-            align-items: stretch;
-        }
+    /* ================= GRILLA CENTRADA DE PRODUCTOS ================= */
+    .products-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      justify-items: center;
+      align-items: stretch;
+    }
 
-        .product-card {
-            width: 100%;
-            max-width: 360px;
-            background-color: var(--color-card);
-            border-radius: 16px;
-            border: 1px solid var(--color-accent);
-            overflow: hidden;
-            box-shadow: 0 6px 16px rgba(70, 50, 34, 0.05);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
+    .product-card {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--color-card);
+      border-radius: 16px;
+      border: 1px solid var(--color-accent);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(70, 50, 34, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
 
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(70, 50, 34, 0.1);
-        }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(70, 50, 34, 0.1);
+    }
 
-        .product-photo {
-            width: 100%;
-            height: 230px;
-            background-color: var(--color-soft);
-            border-bottom: 1px solid var(--color-accent);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--color-secondary);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            position: relative;
-            overflow: hidden;
-        }
+    .product-photo {
+      width: 100%;
+      height: 230px;
+      background-color: var(--color-soft);
+      border-bottom: 1px solid var(--color-accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-secondary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      overflow: hidden;
+    }
 
-        .product-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            display: block;
-        }
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
 
-        .photo-icon {
-            font-size: 1.8rem;
-            margin-bottom: 6px;
-            opacity: 0.7;
-        }
+    .photo-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      opacity: 0.7;
+    }
 
-        .product-body {
-            width: 100%;
-            padding: 22px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex-grow: 1;
-        }
+    .product-body {
+      width: 100%;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+    }
 
-        .product-tag {
-            font-size: 0.7rem;
-            background-color: var(--color-soft);
-            color: var(--color-secondary);
-            padding: 4px 14px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            display: inline-block;
-        }
+    .product-tag {
+      font-size: 0.7rem;
+      background-color: var(--color-soft);
+      color: var(--color-secondary);
+      padding: 4px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
 
-        .product-name {
-            font-family: var(--font-serif);
-            font-weight: 600;
-            font-size: 1.55rem;
-            color: var(--color-primary);
-            margin-bottom: 8px;
-            text-align: center;
-        }
+    .product-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.55rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      text-align: center;
+    }
 
-        .product-desc {
-            font-size: 0.88rem;
-            color: var(--color-secondary);
-            margin-bottom: 18px;
-            text-align: center;
-            flex-grow: 1;
-        }
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--color-secondary);
+      margin-bottom: 18px;
+      text-align: center;
+      flex-grow: 1;
+    }
 
-        .product-footer {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding-top: 15px;
-            border-top: 1px dashed var(--color-accent);
-        }
+    .product-footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--color-accent);
+    }
 
-        .product-price {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--color-primary);
-        }
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
 
-        /* ================= CONTROLES + / - CENTRADOS ================= */
-        .qty-controls {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--color-soft);
-            border: 1px solid var(--color-accent);
-            border-radius: 30px;
-            padding: 3px;
-        }
+    /* ================= CONTROLES + / - CENTRADOS ================= */
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-soft);
+      border: 1px solid var(--color-accent);
+      border-radius: 30px;
+      padding: 3px;
+    }
 
-        .qty-btn {
-            background-color: var(--color-card);
-            border: none;
-            color: var(--color-primary);
-            font-size: 1.15rem;
-            font-weight: 600;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s, color 0.2s;
-            user-select: none;
-            box-shadow: 0 2px 5px rgba(70, 50, 34, 0.06);
-        }
+    .qty-btn {
+      background-color: var(--color-card);
+      border: none;
+      color: var(--color-primary);
+      font-size: 1.15rem;
+      font-weight: 600;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, color 0.2s;
+      user-select: none;
+      box-shadow: 0 2px 5px rgba(70, 50, 34, 0.06);
+    }
 
-        .qty-btn:hover, .qty-btn:active {
-            background-color: var(--color-primary);
-            color: #fff;
-        }
+    .qty-btn:hover, .qty-btn:active {
+      background-color: var(--color-primary);
+      color: #fff;
+    }
 
-        .qty-number {
-            min-width: 42px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--color-primary);
-        }
+    .qty-number {
+      min-width: 42px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--color-primary);
+    }
 
-        /* ================= COMBOS CENTRADOS ================= */
-        .combos-wrapper {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-            justify-items: center;
-        }
+    /* ================= COMBOS CENTRADOS ================= */
+    .combos-wrapper {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      justify-items: center;
+    }
 
-        .combo-card {
-            width: 100%;
-            max-width: 360px;
-            background-color: var(--color-card);
-            border: 2px dashed var(--color-accent);
-            border-radius: 16px;
-            padding: 26px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-            box-shadow: 0 6px 16px rgba(70, 50, 34, 0.04);
-        }
+    .combo-card {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--color-card);
+      border: 2px dashed var(--color-accent);
+      border-radius: 16px;
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(70, 50, 34, 0.04);
+    }
 
-        .combo-badge {
-            background-color: var(--color-primary);
-            color: #fff;
-            padding: 5px 16px;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
+    .combo-badge {
+      background-color: var(--color-primary);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
 
-        .combo-title {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            color: var(--color-primary);
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
+    .combo-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
 
-        .combo-desc {
-            font-size: 0.88rem;
-            color: var(--color-secondary);
-            margin-bottom: 18px;
-        }
+    .combo-desc {
+      font-size: 0.88rem;
+      color: var(--color-secondary);
+      margin-bottom: 18px;
+    }
 
-        /* ================= BANNER INSTAGRAM CENTRADO ================= */
-        .instagram-banner {
-            width: 100%;
-            max-width: 550px;
-            background-color: var(--color-soft);
-            border-radius: 16px;
-            padding: 26px 20px;
-            margin: 45px auto 15px auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            border: 1px solid var(--color-accent);
-        }
+    /* ================= BANNER INSTAGRAM CENTRADO ================= */
+    .instagram-banner {
+      width: 100%;
+      max-width: 550px;
+      background-color: var(--color-soft);
+      border-radius: 16px;
+      padding: 26px 20px;
+      margin: 45px auto 15px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid var(--color-accent);
+    }
 
-        .instagram-banner p {
-            font-size: 0.92rem;
-            margin-bottom: 15px;
-            color: var(--color-primary);
-        }
+    .instagram-banner p {
+      font-size: 0.92rem;
+      margin-bottom: 15px;
+      color: var(--color-primary);
+    }
 
-        .btn-instagram {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #fff;
-            background: linear-gradient(135deg, #6e523b 0%, #463222 100%);
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 12px rgba(70, 50, 34, 0.18);
-            transition: transform 0.2s, opacity 0.2s;
-        }
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #6e523b 0%, #463222 100%);
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(70, 50, 34, 0.18);
+      transition: transform 0.2s, opacity 0.2s;
+    }
 
-        .btn-instagram:hover {
-            transform: translateY(-2px);
-            opacity: 0.95;
-        }
+    .btn-instagram:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
 
-        footer {
-            width: 100%;
-            text-align: center;
-            margin-top: 30px;
-            padding: 20px 0;
-            font-size: 0.8rem;
-            color: var(--color-secondary);
-            border-top: 1px solid var(--color-accent);
-        }
+    footer {
+      width: 100%;
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px 0;
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      border-top: 1px solid var(--color-accent);
+    }
 
-        /* ================= BARRA FLOTANTE DEL CARRITO ================= */
-        .cart-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background-color: var(--color-card);
-            border-top: 2px solid var(--color-accent);
-            box-shadow: 0 -6px 25px rgba(70, 50, 34, 0.15);
-            padding: 14px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            transform: translateY(120%);
-            transition: transform 0.3s ease-in-out;
-        }
+    /* ================= BARRA FLOTANTE DEL CARRITO ================= */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--color-card);
+      border-top: 2px solid var(--color-accent);
+      box-shadow: 0 -6px 25px rgba(70, 50, 34, 0.15);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transform: translateY(120%);
+      transition: transform 0.3s ease-in-out;
+    }
 
-        .cart-bar.active {
-            transform: translateY(0);
-        }
+    .cart-bar.active {
+      transform: translateY(0);
+    }
 
-        .cart-bar-content {
-            max-width: 600px;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
+    .cart-bar-content {
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
 
-        .cart-info {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-        }
+    .cart-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
 
-        .cart-count {
-            font-size: 0.78rem;
-            color: var(--color-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            font-weight: 600;
-        }
+    .cart-count {
+      font-size: 0.78rem;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
 
-        .cart-total {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--color-primary);
-        }
+    .cart-total {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
 
-        .btn-checkout {
-            background-color: var(--color-whatsapp);
-            color: white;
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-            transition: background-color 0.2s, transform 0.2s;
-        }
+    .btn-checkout {
+      background-color: var(--color-whatsapp);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+      transition: background-color 0.2s, transform 0.2s;
+    }
 
-        .btn-checkout:hover {
-            background-color: #1ebd58;
-            transform: translateY(-1px);
-        }
-    </style>
+    .btn-checkout:hover {
+      background-color: #1ebd58;
+      transform: translateY(-1px);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <!-- CABECERA CENTRADA -->
+    <header>
+      <div class="logo-wrapper">
+        <img id="mainLogo" src="logo.png" alt="Logo Tierra Calma" onload="document.getElementById('logoFallback').style.display='none';" onerror="intentarOtroFormatoLogo(this)">
+        <span id="logoFallback" class="logo-fallback">Tierra<br>Calma</span>
+      </div>
+      <h1>Tierra Calma</h1>
+      <p class="slogan">“Tu pausa encendida”</p>
+      <div class="intro-box">
+        <p>✨ Velas artesanales de cera de soja 100% natural, pabilos de puro algodón y esencias premium seleccionadas para iluminar y perfumar tus momentos de calma.</p>
+      </div>
+    </header>
 
-    <div class="container">
-        
-        <!-- CABECERA CENTRADA -->
-        <header>
-            <div class="logo-wrapper">
-                <img id="mainLogo" src="logo.png" alt="Logo Tierra Calma" 
-                     onload="document.getElementById('logoFallback').style.display='none';" 
-                     onerror="intentarOtroFormatoLogo(this)">
-                <span id="logoFallback" class="logo-fallback">Tierra<br>Calma</span>
-            </div>
-            <h1>Tierra Calma</h1>
-            <p class="slogan">“Tu pausa encendida”</p>
-            <div class="intro-box">
-                <p>✨ Velas artesanales de cera de soja 100% natural, pabilos de puro algodón y esencias premium seleccionadas para iluminar y perfumar tus momentos de calma.</p>
-            </div>
-        </header>
+    <h2 class="section-title">Nuestros 5 Aromas</h2>
 
-        <h2 class="section-title">Nuestros 5 Aromas</h2>
-
-        <!-- GRILLA DE VELAS CENTRADA -->
-        <div class="products-grid">
-
-            <!-- VELA 1: Vanilla -->
-            <div class="product-card">
-                <div class="product-photo">
-                    <img src="vanilla.jpg" alt="Vela Vanilla" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
-                    <div>
-                        <div class="photo-icon">🕯️</div>
-                        <span>Vela Vanilla</span>
-                    </div>
-                </div>
-                <div class="product-body">
-                    <span class="product-tag">Dulce y Cálido</span>
-                    <h3 class="product-name">Vanilla</h3>
-                    <p class="product-desc">Un clásico reconfortante. Aroma dulce, suave y envolvente, ideal para crear un clima de paz en el living o el dormitorio.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$10.500</span>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty('Vela Vanilla', 10500, -1)">−</button>
-                            <span class="qty-number" id="qty-Vela Vanilla">0</span>
-                            <button class="qty-btn" onclick="updateQty('Vela Vanilla', 10500, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VELA 2: Coco y Vanilla -->
-            <div class="product-card">
-                <div class="product-photo">
-                    <img src="coco-vanilla.jpg" alt="Vela Coco y Vanilla" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
-                    <div>
-                        <div class="photo-icon">🕯️</div>
-                        <span>Vela Coco y Vanilla</span>
-                    </div>
-                </div>
-                <div class="product-body">
-                    <span class="product-tag">Exótico y Dulce</span>
-                    <h3 class="product-name">Coco y Vanilla</h3>
-                    <p class="product-desc">Equilibrio perfecto entre la frescura cremosa del coco y la calidez de la vainilla. Te transporta a un estado de calma única.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$10.500</span>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty('Vela Coco y Vanilla', 10500, -1)">−</button>
-                            <span class="qty-number" id="qty-Vela Coco y Vanilla">0</span>
-                            <button class="qty-btn" onclick="updateQty('Vela Coco y Vanilla', 10500, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VELA 3: Verbena -->
-            <div class="product-card">
-                <div class="product-photo">
-                    <img src="verbena.jpg" alt="Vela Verbena" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
-                    <div>
-                        <div class="photo-icon">🕯️</div>
-                        <span>Vela Verbena</span>
-                    </div>
-                </div>
-                <div class="product-body">
-                    <span class="product-tag">Cítrico y Fresco</span>
-                    <h3 class="product-name">Verbena</h3>
-                    <p class="product-desc">Energizante y súper limpio. Notas cítricas y herbales que purifican el ambiente, ideal para el home office o renovar el aire.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$10.500</span>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty('Vela Verbena', 10500, -1)">−</button>
-                            <span class="qty-number" id="qty-Vela Verbena">0</span>
-                            <button class="qty-btn" onclick="updateQty('Vela Verbena', 10500, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VELA 4: Rosas -->
-            <div class="product-card">
-                <div class="product-photo">
-                    <img src="rosas.jpg" alt="Vela Rosas" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
-                    <div>
-                        <div class="photo-icon">🕯️</div>
-                        <span>Vela Rosas</span>
-                    </div>
-                </div>
-                <div class="product-body">
-                    <span class="product-tag">Floral y Elegante</span>
-                    <h3 class="product-name">Rosas</h3>
-                    <p class="product-desc">Un aroma romántico, sutil y delicado. Recrea la frescura de un jardín en flor, trayendo armonía y elegancia a tu hogar.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$10.500</span>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty('Vela Rosas', 10500, -1)">−</button>
-                            <span class="qty-number" id="qty-Vela Rosas">0</span>
-                            <button class="qty-btn" onclick="updateQty('Vela Rosas', 10500, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VELA 5: Pomelo -->
-            <div class="product-card">
-                <div class="product-photo">
-                    <img src="pomelo.jpg" alt="Vela Pomelo" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
-                    <div>
-                        <div class="photo-icon">🕯️</div>
-                        <span>Vela Pomelo</span>
-                    </div>
-                </div>
-                <div class="product-body">
-                    <span class="product-tag">Frutal y Chispeante</span>
-                    <h3 class="product-name">Pomelo</h3>
-                    <p class="product-desc">Fresco, cítrico y revitalizante. Despierta los sentidos y llena tus espacios de luz y buenas vibras desde el primer encendido.</p>
-                    <div class="product-footer">
-                        <span class="product-price">$10.500</span>
-                        <div class="qty-controls">
-                            <button class="qty-btn" onclick="updateQty('Vela Pomelo', 10500, -1)">−</button>
-                            <span class="qty-number" id="qty-Vela Pomelo">0</span>
-                            <button class="qty-btn" onclick="updateQty('Vela Pomelo', 10500, 1)">+</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+    <!-- GRILLA DE VELAS CENTRADA -->
+    <div class="products-grid">
+      <!-- VELA 1: Pomelo -->
+      <div class="product-card">
+        <div class="product-photo">
+          <img src="pomelo.jpg" alt="Vela Pomelo" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+          <div>
+            <div class="photo-icon">🕯️</div>
+            <span>Vela Pomelo</span>
+          </div>
         </div>
-
-        <h2 class="section-title">Combos Especiales</h2>
-
-        <!-- SECCIÓN COMBOS CENTRADA -->
-        <div class="combos-wrapper">
-            <div class="combo-card">
-                <div>
-                    <span class="combo-badge">Más elegido</span>
-                    <h3 class="combo-title">Combo Dúo Pausa</h3>
-                    <p class="combo-desc">Llevate 2 velas con tus aromas preferidos a elección con descuento especial para ambientar distintos espacios.</p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">$19.900</span>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="updateQty('Combo Dúo Pausa (2 velas)', 19900, -1)">−</button>
-                        <span class="qty-number" id="qty-Combo Dúo Pausa (2 velas)">0</span>
-                        <button class="qty-btn" onclick="updateQty('Combo Dúo Pausa (2 velas)', 19900, 1)">+</button>
-                    </div>
-                </div>
+        <div class="product-body">
+          <span class="product-tag">Frutal y Chispeante</span>
+          <h3 class="product-name">Pomelo</h3>
+          <p class="product-desc">Fresco, cítrico y revitalizante. Despierta los sentidos y llena tus espacios de luz y buenas vibras desde el primer encendido.</p>
+          <div class="product-footer">
+            <span class="product-price">$10.500</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('Vela Pomelo', 10500, -1)">−</button>
+              <span class="qty-number" id="qty-Vela Pomelo">0</span>
+              <button class="qty-btn" onclick="updateQty('Vela Pomelo', 10500, 1)">+</button>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="combo-card">
-                <div>
-                    <span class="combo-badge">Ideal Regalo</span>
-                    <h3 class="combo-title">Experiencia Trío (x3)</h3>
-                    <p class="combo-desc">Selección de 3 aromas a elección presentados para regalar o disfrutar una experiencia sensorial completa en casa.</p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">$28.500</span>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="updateQty('Experiencia Trío (3 velas)', 28500, -1)">−</button>
-                        <span class="qty-number" id="qty-Experiencia Trío (3 velas)">0</span>
-                        <button class="qty-btn" onclick="updateQty('Experiencia Trío (3 velas)', 28500, 1)">+</button>
-                    </div>
-                </div>
+      <!-- VELA 2: Vanilla y Chocolate -->
+      <div class="product-card">
+        <div class="product-photo">
+          <img src="vanilla-chocolate.jpg" alt="Vela Vanilla y Chocolate" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+          <div>
+            <div class="photo-icon">🕯️</div>
+            <span>Vela Vanilla y Chocolate</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Dulce y Envolvente</span>
+          <h3 class="product-name">Vanilla y Chocolate</h3>
+          <p class="product-desc">La suavidad cálida de la vainilla se une con el carácter goloso del chocolate para crear un refugio acogedor y reconfortante.</p>
+          <div class="product-footer">
+            <span class="product-price">$10.500</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('Vela Vanilla y Chocolate', 10500, -1)">−</button>
+              <span class="qty-number" id="qty-Vela Vanilla y Chocolate">0</span>
+              <button class="qty-btn" onclick="updateQty('Vela Vanilla y Chocolate', 10500, 1)">+</button>
             </div>
+          </div>
         </div>
+      </div>
 
-        <!-- BANNER INSTAGRAM -->
-        <div class="instagram-banner">
-            <p>📸 Seguinos en Instagram para ver nuestras velas encendidas, tips de cuidado y novedades</p>
-            <a href="https://www.instagram.com/tierracalma__" target="_blank" class="btn-instagram">
-                @tierracalma__
-            </a>
+      <!-- VELA 3: Canela -->
+      <div class="product-card">
+        <div class="product-photo">
+          <img src="canela.jpg" alt="Vela Canela" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+          <div>
+            <div class="photo-icon">🕯️</div>
+            <span>Vela Canela</span>
+          </div>
         </div>
+        <div class="product-body">
+          <span class="product-tag">Especiado y Cálido</span>
+          <h3 class="product-name">Canela</h3>
+          <p class="product-desc">Intensa, especiada y abrazadora. Aporta calidez inmediata y una sensación de hogar ideal para tardes o noches de descanso.</p>
+          <div class="product-footer">
+            <span class="product-price">$10.500</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('Vela Canela', 10500, -1)">−</button>
+              <span class="qty-number" id="qty-Vela Canela">0</span>
+              <button class="qty-btn" onclick="updateQty('Vela Canela', 10500, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        <footer>
-            <p>© 2026 Tierra Calma · “Tu pausa encendida” · Buenos Aires</p>
-        </footer>
+      <!-- VELA 4: Verbena -->
+      <div class="product-card">
+        <div class="product-photo">
+          <img src="verbena.jpg" alt="Vela Verbena" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+          <div>
+            <div class="photo-icon">🕯️</div>
+            <span>Vela Verbena</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Cítrico y Fresco</span>
+          <h3 class="product-name">Verbena</h3>
+          <p class="product-desc">Energizante y súper limpio. Notas cítricas y herbales que purifican el ambiente, ideal para el home office o renovar el aire.</p>
+          <div class="product-footer">
+            <span class="product-price">$10.500</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('Vela Verbena', 10500, -1)">−</button>
+              <span class="qty-number" id="qty-Vela Verbena">0</span>
+              <button class="qty-btn" onclick="updateQty('Vela Verbena', 10500, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <!-- VELA 5: Rosas -->
+      <div class="product-card">
+        <div class="product-photo">
+          <img src="rosas.jpg" alt="Vela Rosas" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+          <div>
+            <div class="photo-icon">🕯️</div>
+            <span>Vela Rosas</span>
+          </div>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Floral y Elegante</span>
+          <h3 class="product-name">Rosas</h3>
+          <p class="product-desc">Un aroma romántico, sutil y delicado. Recrea la frescura de un jardín en flor, trayendo armonía y elegancia a tu hogar.</p>
+          <div class="product-footer">
+            <span class="product-price">$10.500</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty('Vela Rosas', 10500, -1)">−</button>
+              <span class="qty-number" id="qty-Vela Rosas">0</span>
+              <button class="qty-btn" onclick="updateQty('Vela Rosas', 10500, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- BARRA FLOTANTE DEL CARRITO -->
-    <div id="cartBar" class="cart-bar">
-        <div class="cart-bar-content">
-            <div class="cart-info">
-                <span id="cartCount" class="cart-count">0 productos</span>
-                <span id="cartTotal" class="cart-total">$0</span>
-            </div>
-            <button onclick="finalizarPedidoWhatsApp()" class="btn-checkout">
-                Enviar Pedido por WhatsApp 📱
-            </button>
+    <h2 class="section-title">Combos Especiales</h2>
+
+    <!-- SECCIÓN COMBOS CENTRADA -->
+    <div class="combos-wrapper">
+      <div class="combo-card">
+        <div>
+          <span class="combo-badge">Más elegido</span>
+          <h3 class="combo-title">Combo Dúo Pausa</h3>
+          <p class="combo-desc">Llevate 2 velas con tus aromas preferidos a elección con descuento especial para ambientar distintos espacios.</p>
         </div>
+        <div class="product-footer">
+          <span class="product-price">$19.900</span>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty('Combo Dúo Pausa (2 velas)', 19900, -1)">−</button>
+            <span class="qty-number" id="qty-Combo Dúo Pausa (2 velas)">0</span>
+            <button class="qty-btn" onclick="updateQty('Combo Dúo Pausa (2 velas)', 19900, 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div>
+          <span class="combo-badge">Ideal Regalo</span>
+          <h3 class="combo-title">Experiencia Trío (x3)</h3>
+          <p class="combo-desc">Selección de 3 aromas a elección presentados para regalar o disfrutar una experiencia sensorial completa en casa.</p>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">$28.500</span>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty('Experiencia Trío (3 velas)', 28500, -1)">−</button>
+            <span class="qty-number" id="qty-Experiencia Trío (3 velas)">0</span>
+            <button class="qty-btn" onclick="updateQty('Experiencia Trío (3 velas)', 28500, 1)">+</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <script>
-        // Número oficial de WhatsApp de Tierra Calma (+54 9 11 6205-4335)
-        const numeroTelefono = "5491162054335";
+    <!-- BANNER INSTAGRAM -->
+    <div class="instagram-banner">
+      <p>📸 Seguinos en Instagram para ver nuestras velas encendidas, tips de cuidado y novedades</p>
+      <a href="https://www.instagram.com/tierracalma__" target="_blank" class="btn-instagram">
+        @tierracalma__
+      </a>
+    </div>
 
-        // Buscador automático de formato para el logo por si se subió con otro nombre/extensión
-        const formatosLogo = ["logo.jpg", "logo.jpeg", "Logo.png", "Logo.jpg", "LOGO.png"];
-        let indiceFormato = 0;
+    <footer>
+      <p>© 2026 Tierra Calma · “Tu pausa encendida” · Buenos Aires</p>
+    </footer>
+  </div>
 
-        function intentarOtroFormatoLogo(imgElement) {
-            if (indiceFormato < formatosLogo.length) {
-                imgElement.src = formatosLogo[indiceFormato];
-                indiceFormato++;
-            } else {
-                imgElement.style.display = 'none';
-            }
-        }
+  <!-- BARRA FLOTANTE DEL CARRITO -->
+  <div id="cartBar" class="cart-bar">
+    <div class="cart-bar-content">
+      <div class="cart-info">
+        <span id="cartCount" class="cart-count">0 productos</span>
+        <span id="cartTotal" class="cart-total">$0</span>
+      </div>
+      <button onclick="finalizarPedidoWhatsApp()" class="btn-checkout">
+        Enviar Pedido por WhatsApp 📱
+      </button>
+    </div>
+  </div>
 
-        // Lógica del Carrito
-        const carrito = {};
+  <script>
+    // Número oficial de WhatsApp de Tierra Calma (+54 9 11 6205-4335)
+    const numeroTelefono = "5491162054335";
 
-        function updateQty(nombre, precio, delta) {
-            if (!carrito[nombre]) {
-                carrito[nombre] = { cantidad: 0, precio: precio };
-            }
+    // Buscador automático de formato para el logo por si se subió con otro nombre/extensión
+    const formatosLogo = ["logo.jpg", "logo.jpeg", "Logo.png", "Logo.jpg", "LOGO.png"];
+    let indiceFormato = 0;
 
-            carrito[nombre].cantidad += delta;
+    function intentarOtroFormatoLogo(imgElement) {
+      if (indiceFormato < formatosLogo.length) {
+        imgElement.src = formatosLogo[indiceFormato];
+        indiceFormato++;
+      } else {
+        imgElement.style.display = 'none';
+      }
+    }
 
-            if (carrito[nombre].cantidad <= 0) {
-                delete carrito[nombre];
-                document.getElementById('qty-' + nombre).innerText = 0;
-            } else {
-                document.getElementById('qty-' + nombre).innerText = carrito[nombre].cantidad;
-            }
+    // Lógica del Carrito
+    const carrito = {};
 
-            actualizarVistaCarrito();
-        }
+    function updateQty(nombre, precio, delta) {
+      if (!carrito[nombre]) {
+        carrito[nombre] = { cantidad: 0, precio: precio };
+      }
+      carrito[nombre].cantidad += delta;
 
-        function actualizarVistaCarrito() {
-            let totalProductos = 0;
-            let montoTotal = 0;
+      if (carrito[nombre].cantidad <= 0) {
+        delete carrito[nombre];
+        document.getElementById('qty-' + nombre).innerText = 0;
+      } else {
+        document.getElementById('qty-' + nombre).innerText = carrito[nombre].cantidad;
+      }
 
-            for (const item in carrito) {
-                totalProductos += carrito[item].cantidad;
-                montoTotal += (carrito[item].cantidad * carrito[item].precio);
-            }
+      actualizarVistaCarrito();
+    }
 
-            const cartBar = document.getElementById('cartBar');
-            const cartCount = document.getElementById('cartCount');
-            const cartTotal = document.getElementById('cartTotal');
+    function actualizarVistaCarrito() {
+      let totalProductos = 0;
+      let montoTotal = 0;
 
-            if (totalProductos > 0) {
-                cartBar.classList.add('active');
-                cartCount.innerText = totalProductos + (totalProductos === 1 ? ' producto en tu carrito' : ' productos en tu carrito');
-                cartTotal.innerText = '$' + montoTotal.toLocaleString('es-AR');
-            } else {
-                cartBar.classList.remove('active');
-            }
-        }
+      for (const item in carrito) {
+        totalProductos += carrito[item].cantidad;
+        montoTotal += (carrito[item].cantidad * carrito[item].precio);
+      }
 
-        function finalizarPedidoWhatsApp() {
-            let totalProductos = 0;
-            let montoTotal = 0;
-            let detallePedido = "";
+      const cartBar = document.getElementById('cartBar');
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
 
-            for (const item in carrito) {
-                const subtotal = carrito[item].cantidad * carrito[item].precio;
-                detallePedido += `• ${carrito[item].cantidad}x ${item} ($${subtotal.toLocaleString('es-AR')})\n`;
-                totalProductos += carrito[item].cantidad;
-                montoTotal += subtotal;
-            }
+      if (totalProductos > 0) {
+        cartBar.classList.add('active');
+        cartCount.innerText = totalProductos + (totalProductos === 1 ? ' producto en tu carrito' : ' productos en tu carrito');
+        cartTotal.innerText = '$' + montoTotal.toLocaleString('es-AR');
+      } else {
+        cartBar.classList.remove('active');
+      }
+    }
 
-            if (totalProductos === 0) return;
+    function finalizarPedidoWhatsApp() {
+      let totalProductos = 0;
+      let montoTotal = 0;
+      let detallePedido = "";
 
-            const mensaje = 
-`¡Hola Tierra Calma! 👋 Estuve mirando la web y quiero hacer el siguiente pedido:
+      for (const item in carrito) {
+        const subtotal = carrito[item].cantidad * carrito[item].precio;
+        detallePedido += `• ${carrito[item].cantidad}x ${item} ($${subtotal.toLocaleString('es-AR')})\n`;
+        totalProductos += carrito[item].cantidad;
+        montoTotal += subtotal;
+      }
 
-${detallePedido}
-*Total: $${montoTotal.toLocaleString('es-AR')}*
+      if (totalProductos === 0) return;
 
-¿Me confirman disponibilidad y medios de pago/envío? ¡Muchas gracias!`;
-
-            const url = `https://wa.me/${numeroTelefono}?text=${encodeURIComponent(mensaje)}`;
-            window.open(url, '_blank');
-        }
-    </script>
+      const mensaje = `¡Hola Tierra Calma! 👋 Estuve mirando la web y quiero hacer el siguiente pedido:\n\n${detallePedido}\n*Total: $${montoTotal.toLocaleString('es-AR')}*\n\n¿Me confirman disponibilidad y medios de pago/envío? ¡Muchas gracias!`;
+      const url = `https://wa.me/${numeroTelefono}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
