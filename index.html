@@ -877,9 +877,12 @@
     <script>
         const numeroTelefono = "5491145639569";
 
-        const urlWhatsappDirecto = `https://wa.me/${numeroTelefono}`;
-        document.getElementById("whatsappContactLink").href = urlWhatsappDirecto;
-        document.getElementById("whatsappFloatBtn").href = urlWhatsappDirecto;
+        // Mensajes pre-armados diferenciados para cada botón de WhatsApp
+        const msgEspeciales = encodeURIComponent("¡Hola Tierra Calma! 👋 Vi la web y quería consultar por pedidos especiales / souvenirs.");
+        const msgConsultaGeneral = encodeURIComponent("¡Hola Tierra Calma! 👋 Estuve viendo su página web y quería hacerles una consulta.");
+
+        document.getElementById("whatsappContactLink").href = `https://wa.me/${numeroTelefono}?text=${msgEspeciales}`;
+        document.getElementById("whatsappFloatBtn").href = `https://wa.me/${numeroTelefono}?text=${msgConsultaGeneral}`;
 
         const formatosLogo = ["Logo.png", "logo.jpg", "Logo.jpg", "logo.jpeg"];
         let indiceFormato = 0;
@@ -946,18 +949,26 @@
             let totalProductos = 0;
             let montoTotal = 0;
             let detallePedido = "";
+            let llevaCombo = false;
+
             for (const item in carrito) {
                 const subtotal = carrito[item].cantidad * carrito[item].precio;
                 detallePedido += `• ${carrito[item].cantidad}x ${item} ($${subtotal.toLocaleString('es-AR')})\n`;
                 totalProductos += carrito[item].cantidad;
                 montoTotal += subtotal;
+                if (item.includes("Combo") || item.includes("Trío")) {
+                    llevaCombo = true;
+                }
             }
+
             if (totalProductos === 0) return;
+
+            const notaCombo = llevaCombo ? "\n✨ Aromas que elijo para mi combo: (escribir acá)\n" : "";
 
             const mensaje = 
 `¡Hola Tierra Calma! 👋 Estuve mirando la web y quiero hacer el siguiente pedido:
 
-${detallePedido}
+${detallePedido}${notaCombo}
 *Total: $${montoTotal.toLocaleString('es-AR')}*
 
 ¿Me confirman disponibilidad y medios de pago/envío? ¡Muchas gracias!`;
